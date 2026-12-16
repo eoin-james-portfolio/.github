@@ -1,0 +1,13 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "eoin-james-portfolio",
+  "description": "Shared skills and agents for the eoin-james-portfolio repos",
+  "owner": { "name": "eoin-james-portfolio" },
+  "plugins": [
+    {
+      "name": "portfolio-kit",
+      "description": "Guide and blog writing skills and an ML-validity reviewer agent",
+      "source": "./plugin"
+    }
+  ]
+}

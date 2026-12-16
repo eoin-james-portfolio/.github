@@ -1,6 +1,6 @@
 # Labeling Rules & Standards
 
-All graylayer-labs repositories use standardized labels to make projects discoverable and track development status transparently.
+All repositories in this org use standardized labels to make projects discoverable and track development status transparently.
 
 ## Label Categories
 
@@ -63,13 +63,13 @@ Viewers immediately see: self-supervised + custom aerial data + PyTorch, still e
 
 If a repo is missing labels, run:
 ```bash
-cd graylayer-labs/.github
-./scripts/label-sync.sh graylayer-labs <repo-name>
+cd <owner>/.github
+./scripts/label-sync.sh <owner> <repo-name>
 ```
 
 Or sync all org repos:
 ```bash
-./scripts/label-sync.sh graylayer-labs
+./scripts/label-sync.sh <owner>
 ```
 
 ## Enforcement
@@ -81,7 +81,7 @@ Or sync all org repos:
 ## Adding New Labels
 
 If your repo needs a label not in the schema:
-1. Open an issue in `graylayer-labs/.github`
+1. Open an issue in this `.github` repo
 2. Discuss whether it belongs in org-wide schema
 3. Add to `.codex/label-schema.yaml` + sync to all repos
 
