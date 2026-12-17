@@ -1,0 +1,6 @@
+{
+  "name": "portfolio-kit",
+  "description": "Guide and blog writing skills plus an ML-validity reviewer agent for the portfolio repos",
+  "version": "0.1.0",
+  "author": { "name": "eoin-james-portfolio" }
+}
