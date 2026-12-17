@@ -33,7 +33,7 @@ jobs:
   checks:
     permissions:
       contents: read
-    uses: graylayer-labs/.github/.github/workflows/ci-python.yml@<full sha> # v1.0.0
+    uses: eoin-james-portfolio/.github/.github/workflows/ci-python.yml@<full sha> # v1.0.0
     with:
       coverage-source: my_package
 ```
@@ -81,7 +81,7 @@ Keep the `on:`, `permissions` and `concurrency` blocks in the caller; the called
 Callers pin a full commit SHA of this repo, with the release tag as a comment:
 
 ```yaml
-uses: graylayer-labs/.github/.github/workflows/ci-python.yml@<full sha> # v1.0.0
+uses: eoin-james-portfolio/.github/.github/workflows/ci-python.yml@<full sha> # v1.0.0
 ```
 
 - Releases are immutable tags `vMAJOR.MINOR.PATCH` on a commit of `main`. A tag is never moved or reused.
@@ -96,5 +96,5 @@ Why not a moving `v1` tag: a moved tag changes what runs in every repo with no P
 After a PR that changes a reusable workflow merges:
 
 ```bash
-gh release create vX.Y.Z -R graylayer-labs/.github --target <merge sha> --title vX.Y.Z --notes "<what changed for callers>"
+gh release create vX.Y.Z -R eoin-james-portfolio/.github --target <merge sha> --title vX.Y.Z --notes "<what changed for callers>"
 ```

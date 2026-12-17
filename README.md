@@ -1,6 +1,6 @@
 # .github
 
-Organization-level configuration for graylayer-labs.
+Organization-level configuration for eoin-james-portfolio.
 
 Contains:
 - **Label schema** — standardized labels across all repos

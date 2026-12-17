@@ -4,7 +4,7 @@
 #
 #   jobs:
 #     checks:
-#       uses: graylayer-labs/.github/.github/workflows/ci-lint.yml@<sha> # vX.Y.Z
+#       uses: eoin-james-portfolio/.github/.github/workflows/ci-lint.yml@<sha> # vX.Y.Z
 #
 # Runs actionlint (with shellcheck on run: blocks) over
 # .github/workflows/*.yml, and shellcheck over the given scripts.

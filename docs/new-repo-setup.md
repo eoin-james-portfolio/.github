@@ -1,16 +1,16 @@
-# Setting Up a New Python Repo in graylayer-labs
+# Setting Up a New Python Repo in eoin-james-portfolio
 
-Follow this checklist when creating a new Python project in the graylayer-labs org.
+Follow this checklist when creating a new Python project in the eoin-james-portfolio org.
 
 ## 1. Create the Repo from the Template
 
-New repos start from the `graylayer-labs/repo-template` template repo and are
+New repos start from the `eoin-james-portfolio/repo-template` template repo and are
 **private by default**. Making a repo public is a separate, deliberate step
 (see "Going public" below).
 
 ```bash
-gh repo create graylayer-labs/<project-name> --private \
-  --template graylayer-labs/repo-template --clone
+gh repo create eoin-james-portfolio/<project-name> --private \
+  --template eoin-james-portfolio/repo-template --clone
 cd <project-name>
 ```
 
@@ -91,8 +91,8 @@ This inherits org-level configuration and rules.
 ## 6. Set Up GitHub Labels
 
 ```bash
-# From graylayer-labs/.github:
-./scripts/label-sync.sh graylayer-labs <project-name>
+# From eoin-james-portfolio/.github:
+./scripts/label-sync.sh eoin-james-portfolio <project-name>
 ```
 
 ## 7. Write the README

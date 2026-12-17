@@ -1,6 +1,6 @@
 # Quality Gate
 
-PRs in graylayer-labs are merged without a human reviewer, so two required checks have to be enough on their own. Both are mechanical; there is no AI review. Agents use the owner's GitHub identity, so a review approval cannot be used as a gate.
+PRs in eoin-james-portfolio are merged without a human reviewer, so two required checks have to be enough on their own. Both are mechanical; there is no AI review. Agents use the owner's GitHub identity, so a review approval cannot be used as a gate.
 
 ## Required checks on main (public repos)
 

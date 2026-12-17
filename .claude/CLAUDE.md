@@ -1,6 +1,6 @@
-# graylayer-labs Organization Configuration
+# eoin-james-portfolio Organization Configuration
 
-Org-level Claude Code configuration for graylayer-labs.
+Org-level Claude Code configuration for eoin-james-portfolio.
 
 ## Imports
 
