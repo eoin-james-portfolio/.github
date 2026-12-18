@@ -1,8 +1,8 @@
-# Contributing to graylayer-labs
+# Contributing to eoin-james-portfolio
 
 ## Labeling Conventions
 
-All repositories in graylayer-labs follow a standardized labeling scheme to make projects discoverable and transparent about what data, models, and frameworks they use.
+All repositories in eoin-james-portfolio follow a standardized labeling scheme to make projects discoverable and transparent about what data, models, and frameworks they use.
 
 ### When to Label
 

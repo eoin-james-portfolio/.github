@@ -3,7 +3,7 @@
 #
 #   jobs:
 #     checks:
-#       uses: graylayer-labs/.github/.github/workflows/ci-node.yml@<sha> # vX.Y.Z
+#       uses: eoin-james-portfolio/.github/.github/workflows/ci-node.yml@<sha> # vX.Y.Z
 #
 # Runs npm ci, the repo's `check` script (astro check) and its `build`
 # script. See docs/reusable-ci.md.

@@ -1,4 +1,4 @@
-# Auto-merge in graylayer-labs
+# Auto-merge in eoin-james-portfolio
 
 PRs merge without a human reviewer, so auto-merge rests on two required checks on each public repo's `main`. The rules are in [`.claude/rules/quality-gate.md`](../.claude/rules/quality-gate.md); this page says what runs where.
 
