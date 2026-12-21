@@ -91,3 +91,8 @@ labels:
   - name: type:experiment
     color: "f9d5e5"
     description: Experimental work, not merged to main
+
+# Workflow
+  - name: live
+    color: "0e8a16"
+    description: The live milestone of a portfolio project (at most 2 across the org)
