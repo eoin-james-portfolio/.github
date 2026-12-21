@@ -22,7 +22,7 @@ parse() {
     local name="" color="" desc="" line
     while IFS= read -r line || [ -n "$line" ]; do
         if [[ $line =~ ^-[[:space:]]+name:[[:space:]]*\"?([^\"]+)\"?[[:space:]]*$ ]]; then
-            [ -n "$name" ] && printf '%s\t%s\t%s\n' "$name" "$color" "$desc"
+            if [ -n "$name" ]; then printf '%s\t%s\t%s\n' "$name" "$color" "$desc"; fi
             name="${BASH_REMATCH[1]}" color="" desc=""
         elif [[ $line =~ ^[[:space:]]+color:[[:space:]]*\"?([0-9a-fA-F]{6})\"? ]]; then
             color="${BASH_REMATCH[1]}"
@@ -30,7 +30,7 @@ parse() {
             desc="${BASH_REMATCH[1]}"
         fi
     done < "$LABELS"
-    [ -n "$name" ] && printf '%s\t%s\t%s\n' "$name" "$color" "$desc"
+    if [ -n "$name" ]; then printf '%s\t%s\t%s\n' "$name" "$color" "$desc"; fi
 }
 
 ROWS=$(parse)
