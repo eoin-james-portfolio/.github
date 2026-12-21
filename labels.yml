@@ -1,0 +1,46 @@
+# The org label set. Source: portfolio.md, "Board and labels".
+# Sync: ./scripts/label-sync.sh <owner> [repo ...] (creates or updates, never deletes)
+# Keep one label per block, fields in this order: name, color, description.
+
+# Flow
+- name: needs-refinement
+  color: "fbca04"
+  description: "Not refined yet: no clear check for done"
+
+- name: ready
+  color: "c2e0c6"
+  description: "Refined: has a clear check for done (Experiment: claim, baseline, seeds, kill line)"
+
+- name: blocked
+  color: "b60205"
+  description: "Waiting on something outside this issue"
+
+- name: live
+  color: "0e8a16"
+  description: "The live milestone of a portfolio project (at most 2 across the org)"
+
+# Area
+- name: eval
+  color: "5319e7"
+  description: "Evaluation harness, metrics or baselines"
+
+- name: tooling
+  color: "1d76db"
+  description: "Scripts, CI, launchers and other tooling"
+
+- name: docs
+  color: "0075ca"
+  description: "Documentation and write-ups"
+
+# Dependabot
+- name: dependencies
+  color: "0366d6"
+  description: "Pull requests that update a dependency file"
+
+- name: python
+  color: "2b67c6"
+  description: "Pull requests that update Python code"
+
+- name: github_actions
+  color: "000000"
+  description: "Pull requests that update GitHub Actions code"
