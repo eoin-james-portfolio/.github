@@ -22,7 +22,7 @@ source:PyTorch             # framework
 type:enhancement           # issue/PR type
 ```
 
-See [.codex/label-schema.yaml](.codex/label-schema.yaml) for the full catalog.
+See [labels.yml](labels.yml) for the full catalog.
 
 ### Example
 

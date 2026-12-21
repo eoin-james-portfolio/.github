@@ -1,55 +1,50 @@
 #!/bin/bash
-# Sync labels from .codex/label-schema.yaml to all repos in the org
-# Usage: ./label-sync.sh <org-name> [repo1 repo2 ...]
-# If no repos specified, applies to all repos in the org
+# Sync labels from labels.yml to repos in the org: create or update, never delete.
+# Usage: ./scripts/label-sync.sh <org-name> [repo1 repo2 ...]
+# If no repos specified, applies to all repos in the org.
 
-set -e
+set -euo pipefail
 
 ORG=${1:?Usage: label-sync.sh <org-name> [repo1 repo2 ...]}
-shift  # consume org name
+shift
 
-# Get all repos in org if none specified
+LABELS="$(cd "$(dirname "$0")/.." && pwd)/labels.yml"
+
 if [ $# -eq 0 ]; then
-    REPOS=$(gh repo list "$ORG" --json name --jq '.[].name')
+    REPOS=$(gh repo list "$ORG" --no-archived --limit 1000 --json name --jq '.[].name')
 else
-    REPOS="$@"
+    REPOS="$*"
 fi
 
-# Parse labels from YAML (simple grep-based approach)
-# Assumes format: - name: label-name
-#                  color: "hexcode"
-#                  description: "text"
+# Read labels.yml into "name<TAB>color<TAB>description" lines.
+# Format: one "- name:" block per label with color and description lines.
+parse() {
+    local name="" color="" desc="" line
+    while IFS= read -r line || [ -n "$line" ]; do
+        if [[ $line =~ ^-[[:space:]]+name:[[:space:]]*\"?([^\"]+)\"?[[:space:]]*$ ]]; then
+            if [ -n "$name" ]; then printf '%s\t%s\t%s\n' "$name" "$color" "$desc"; fi
+            name="${BASH_REMATCH[1]}" color="" desc=""
+        elif [[ $line =~ ^[[:space:]]+color:[[:space:]]*\"?([0-9a-fA-F]{6})\"? ]]; then
+            color="${BASH_REMATCH[1]}"
+        elif [[ $line =~ ^[[:space:]]+description:[[:space:]]*\"(.*)\"[[:space:]]*$ ]]; then
+            desc="${BASH_REMATCH[1]}"
+        fi
+    done < "$LABELS"
+    if [ -n "$name" ]; then printf '%s\t%s\t%s\n' "$name" "$color" "$desc"; fi
+}
 
-echo "Syncing labels to $ORG repos..."
+ROWS=$(parse)
 
 for repo in $REPOS; do
     echo "Processing $ORG/$repo..."
-
-    # Extract labels from YAML
-    while IFS= read -r line; do
-        if [[ $line =~ ^[[:space:]]*-[[:space:]]+name:[[:space:]]+(.*) ]]; then
-            name="${BASH_REMATCH[1]}"
-            # Read next two lines for color and description
-            read -r color_line
-            read -r desc_line
-
-            if [[ $color_line =~ color:[[:space:]]*\"([^\"]+)\" ]]; then
-                color="${BASH_REMATCH[1]}"
-            fi
-
-            if [[ $desc_line =~ description:[[:space:]]+(.*) ]]; then
-                desc="${BASH_REMATCH[1]}"
-            fi
-
-            # Create label via gh
-            echo "  Creating label: $name"
-            gh label create "$name" \
-                --repo "$ORG/$repo" \
-                --color "$color" \
-                --description "$desc" \
-                2>/dev/null || echo "    (label already exists)"
+    while IFS=$'\t' read -r name color desc; do
+        if [ -z "$color" ]; then
+            echo "  $name: no color in labels.yml" >&2
+            exit 1
         fi
-    done < .codex/label-schema.yaml
+        echo "  $name"
+        gh label create "$name" --repo "$ORG/$repo" --color "$color" --description "$desc" --force
+    done <<< "$ROWS"
 done
 
-echo "✓ Labels synced!"
+echo "Labels synced."

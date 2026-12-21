@@ -3,13 +3,13 @@
 The account's shared repo: reusable CI workflows, label schema, shared lint config and contributing docs that every repo inherits. Public repo. Changes here affect every repo that calls it.
 
 ## Run
-- Label sync: `./scripts/label-sync.sh <owner> [repo ...]` (applies `.codex/label-schema.yaml`; no repos given means all)
+- Label sync: `./scripts/label-sync.sh <owner> [repo ...]` (applies `labels.yml`, create or update only; no repos given means all)
 - No test suite. Validate a workflow change by calling it from one repo's PR before pinning other repos to it.
 
 ## Layout
 - `.github/workflows/`: reusable `ci-python.yml`, `ci-node.yml`, `ci-lint.yml`, `org-gate.yml`; repo-local workflows (`ci.yml`, `gate.yml`, `ruff.yml`, `quality-gate.yml`, `monitor-org-prs.yml`, `sync-org-standards.yml`, ...)
 - `.claude/rules/`: `labeling.md`, `python.md`, `quality-gate.md` (loaded by every session in this account)
-- `.codex/label-schema.yaml`: label definitions; `scripts/label-sync.sh`
+- `labels.yml`: the org label set; `scripts/label-sync.sh`; `archive/`: retired files
 - `docs/`: `new-repo-setup.md`, `reusable-ci.md`, `AUTO-MERGE-SYSTEM.md`; `CONTRIBUTING.md`, `ruff.toml` at root
 - `plugin/`: the account plugin `portfolio-kit` (shared skills and agents); this repo is its marketplace (`.claude-plugin/marketplace.json`)
 
