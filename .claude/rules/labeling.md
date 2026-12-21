@@ -41,7 +41,7 @@ When opening issues or PRs:
 - `type:enhancement` — new feature or improvement
 - `type:documentation` — docs/guides
 - `type:experiment` — experimental work (not for main)
-- `live` — the one open issue for a live portfolio milestone. Add it when the owner approves the milestone as live; remove it when the milestone is done or parked. All live work: `org:eoin-james-portfolio label:live is:open`.
+- `live` — the one open issue for a live portfolio milestone. Add it when the owner approves the milestone as live; remove it when the milestone is done or parked. All live work: `org:<owner> label:live is:open`.
 
 ## How to Label a Repo
 
