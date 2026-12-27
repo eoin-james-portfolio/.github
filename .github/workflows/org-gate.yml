@@ -70,8 +70,8 @@ jobs:
 
           # 4. Protected paths: workflows (including this gate and its
           # callers), CODEOWNERS and the files that hold a repo's own
-          # checks, old or new name.
-          protected_re='^\.github/workflows/|(^|/)CODEOWNERS$|^scripts/check\.sh$|^\.claude/settings\.json$|^REVIEW\.md$'
+          # checks, old or new name. [.] because awk -v drops a backslash.
+          protected_re='^[.]github/workflows/|(^|/)CODEOWNERS$|^scripts/check[.]sh$|^[.]claude/settings[.]json$|^REVIEW[.]md$'
           protected=$(awk -F'\t' -v re="$protected_re" '$1 ~ re || ($2 != "" && $2 ~ re) { print $1 }' "$RUNNER_TEMP/files.tsv")
           if [ -n "$protected" ]; then
             exempt=false
