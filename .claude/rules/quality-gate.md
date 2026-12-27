@@ -16,14 +16,14 @@ Private repos (edge-vla, gnn-drag-surrogate, repo-template) have no branch prote
 - The title is not `<type>(<scope>): <summary>` with type `feat`, `fix`, `refactor`, `test`, `docs` or `chore`, no full stop, and short enough that the squash subject (title plus ` (#N)`) fits 72 characters.
 - The body has no `Closes #N` or `Fixes #N`. Dependabot PRs are exempt.
 - More than 400 lines change, not counting lockfiles (`uv.lock`, `package-lock.json` and similar). Split the PR.
-- The PR touches a protected path: `.github/workflows/**` (which includes the gate, its callers and `ci.yml`) or any `CODEOWNERS`. Dependabot action bumps pass when every commit is Dependabot's own and signed by GitHub.
+- The PR touches a protected path: `.github/workflows/**` (which includes the gate, its callers and `ci.yml`) any `CODEOWNERS`, or a file that holds the repo's own checks (`scripts/check.sh`, `.claude/settings.json`, `REVIEW.md`). Dependabot action bumps pass when every commit is Dependabot's own and signed by GitHub.
 - `actions/dependency-review-action` finds a dependency with a high or critical advisory. Public repos only: private repos on the free plan have no dependency graph, so the step is skipped there.
 
 Callers run on `pull_request_target`, so a PR is judged by the gate as it is on the base branch. A PR cannot weaken the gate or `ci.yml` and have the weaker version judge it. The gate reads PR metadata through the API and never checks out PR code.
 
 ## Protected paths and the owner's merge
 
-A PR that fails `gate` never auto-merges. This covers every change to workflows and CODEOWNERS. The owner reviews it and merges it by hand, using the bypass on the repo's `gate` ruleset (the "Merge without waiting for requirements" option). `checks / checks` stays in classic branch protection with admins included, so the bypass skips `gate` only.
+A PR that fails `gate` never auto-merges. This covers every change to a protected path. The owner reviews it and merges it by hand, using the bypass on the repo's `gate` ruleset (the "Merge without waiting for requirements" option). `checks / checks` stays in classic branch protection with admins included, so the bypass skips `gate` only.
 
 The bypass is open to the owner's identity, and agents use that identity, so GitHub cannot stop an agent from using it. The rule is therefore a process rule: agents never merge with `--admin` or any bypass, and every bypass merge shows in the ruleset's insights. A GitHub-enforced owner-only path needs agents on their own identity (a GitHub App or machine user); then CODEOWNERS with required review would do it.
 
